@@ -11,4 +11,5 @@ backend/prisma/*.db*
 frontend/public/excalidraw-assets
 frontend/public/excalidraw-assets-dev
 frontend/public/fonts
+frontend/public/pdfjs
 LICENSE

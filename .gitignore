@@ -53,6 +53,7 @@ backend/dist/
 frontend/public/excalidraw-assets/
 frontend/public/excalidraw-assets-dev/
 frontend/public/fonts/
+frontend/public/pdfjs/
 
 # E2E Testing
 e2e/node_modules/

@@ -37,6 +37,7 @@ import { freezeScene, useSceneStore } from "./editor/useSceneStore";
 import type { SceneBase } from "./editor/sceneBase";
 import { useKeyboardLayoutFix } from "./editor/useKeyboardLayoutFix";
 import { useKeepTextEditingOnWindowBlur } from "./editor/useKeepTextEditingOnWindowBlur";
+import { usePenPressure } from "./editor/windows/penPressure";
 import { createCommittedScene } from "../utils/sync";
 import { DEFAULT_GRID_STEP } from "../components/GridStepSelector";
 import { sceneCacheUserId } from "../utils/sceneCache";
@@ -52,6 +53,7 @@ export const Editor: React.FC = () => {
 const ExcalidrawEditor: React.FC = () => {
   useKeyboardLayoutFix();
   useKeepTextEditingOnWindowBlur();
+  usePenPressure();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -528,6 +530,7 @@ const ExcalidrawEditor: React.FC = () => {
         onRenameSubmit={handleRenameSubmit}
         onSetExcalidrawAPI={handleSetExcalidrawAPI}
         slidesAPI={isReady ? slidesAPI : null}
+        uploadedRefs={uploadedFileRefsRef}
         onSetLangCode={setLangCode}
         gridStep={gridStep}
         onSetGridStep={setGridStep}

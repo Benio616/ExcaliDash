@@ -7,6 +7,7 @@
  * SVG that was uploaded every 30 s, sanitized on the server and parsed by
  * every dashboard visit. The wrapper keeps the server's SVG-only contract.
  */
+import { drawNotes } from "../pages/editor/windows/drawNotes";
 import { blobToDataUrl } from "./dataUrls";
 import {
   assertCurrentPreviewThumbnailGeneration,
@@ -82,9 +83,10 @@ const renderRaster = async (
 
 export const renderPreviewSvg = async (
   excalidraw: ExcalidrawExports,
-  args: RenderPreviewArgs,
+  scene: RenderPreviewArgs,
   serializeVector?: (svg: SVGSVGElement) => string,
 ): Promise<string> => {
+  const args = { ...scene, elements: drawNotes(scene.elements) };
   const generation = previewThumbnailGeneration();
   const hasImages = args.elements.some(
     (el) => el?.type === "image" && !el.isDeleted,

@@ -1,4 +1,5 @@
 import { sortByOrderKey } from "../../utils/orderKeys";
+import { isLocalServiceUrl } from "./windows/localService";
 import {
   applyElementOrder,
   reconcileElements,
@@ -356,6 +357,8 @@ export const UIOptions = {
  * which makes the generic Web Embed tool reject most websites.
  */
 export const validateEmbeddableUrl = (value: string): boolean => {
+  // Home network services get their own window, which asks before connecting.
+  if (isLocalServiceUrl(value)) return true;
   try {
     const url = new URL(value);
     const hostname = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");

@@ -487,5 +487,34 @@ describe("Storage management routes", () => {
         inSqlite: true,
       });
     });
+
+    it("counts every page of a PDF window as in use", async () => {
+      const drawing = await createDrawing(owner.id, {
+        elements: [
+          imageElement("el-page", "page-1"),
+          {
+            id: "el-frame",
+            type: "frame",
+            customData: {
+              pdf: {
+                page: 0,
+                pages: [{ fileId: "page-1" }, { fileId: "page-2" }],
+              },
+            },
+          },
+        ],
+        files: {
+          "page-1": fileEntry("page-1"),
+          "page-2": fileEntry("page-2"),
+        },
+      });
+      const res = await agent
+        .get(`/drawings/${drawing.id}/files/diff`)
+        .set("User-Agent", userAgent)
+        .set("Authorization", `Bearer ${ownerToken}`);
+      expect(res.status).toBe(200);
+      expect(res.body.files).toHaveLength(2);
+      for (const file of res.body.files) expect(file.inCanvasActive).toBe(true);
+    });
   });
 });

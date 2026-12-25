@@ -4,6 +4,7 @@ import {
   exportToCanvas,
   exportToSvg,
 } from "@excalidraw/excalidraw";
+import { drawNotes } from "../windows/drawNotes";
 import { fitRect } from "./deckLayout";
 import type {
   ExcalidrawFrameElement,
@@ -53,9 +54,11 @@ export const getSlideExportElements = (
     }
   }
   const byId = new Map(elements.map((element) => [element.id, element]));
-  return elements
-    .filter((element) => included.has(element.id))
-    .map((element) => withArrowLabelOnArrow(element, byId));
+  return drawNotes(
+    elements
+      .filter((element) => included.has(element.id))
+      .map((element) => withArrowLabelOnArrow(element, byId)),
+  );
 };
 
 /**

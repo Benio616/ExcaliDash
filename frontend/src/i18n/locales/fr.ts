@@ -833,4 +833,42 @@ export const fr: LocaleMessages = {
   "import.errors.zipEntryFailed": "Impossible d'importer ce fichier du ZIP",
   "upload.errors.unsupportedFileType": "Type de fichier non pris en charge",
   "upload.errors.unexpected": "Échec de l'envoi.",
+  "windows.add": "Ajouter une fenêtre",
+  "windows.add.pdf": "Document PDF",
+  "windows.add.note": "Note de texte",
+  "windows.add.service": "Service local",
+  "windows.note.title": "Titre",
+  "windows.note.text": "Texte de la note",
+  "windows.note.placeholder": "Écrivez ici…",
+  "windows.service.address": "Adresse sur votre réseau",
+  "windows.service.name": "Nom (facultatif)",
+  "windows.service.add": "Ajouter",
+  "windows.service.notLocal":
+    "Seules les adresses de votre réseau domestique fonctionnent ici, par exemple 192.168.1.10:8123 ou http://nas.local.",
+  "windows.service.reload": "Recharger",
+  "windows.service.openTab": "Ouvrir dans un nouvel onglet",
+  "windows.service.openTabHint":
+    "Ouvrir dans un nouvel onglet. À utiliser si la fenêtre reste vide\u00A0: certains services refusent de s'afficher dans une autre page.",
+  "windows.service.self": "ExcaliDash ne peut pas s'ouvrir dans lui-même.",
+  "windows.service.mixedContent":
+    "Le navigateur bloque ce service HTTP, car ExcaliDash est ouvert en HTTPS. Ouvrez ExcaliDash en HTTP ou utilisez le bouton ci-dessus pour ouvrir le service dans un nouvel onglet.",
+  "windows.service.askConnect":
+    "Ce tableau veut ouvrir {host} sur votre réseau.",
+  "windows.service.connect": "Se connecter",
+  "windows.pdf.previous": "Page précédente",
+  "windows.pdf.next": "Page suivante",
+  "windows.pdf.page": "Page",
+  "windows.pdf.remove": "Supprimer le PDF",
+  "windows.pdf.opening": "Ouverture de {name}…",
+  "windows.pdf.progress": "{name}\u00A0: page {done} sur {total}",
+  "windows.pdf.password":
+    "{name} est protégé par un mot de passe. Supprimez le mot de passe et ajoutez à nouveau le fichier.",
+  "windows.pdf.tooManyPages":
+    "{name} contient trop de pages. La limite est de {count}.",
+  "windows.pdf.failed": "Impossible d'ouvrir {name}.",
+  "pen.pressure": "Pression du stylet",
+  "pen.pressure.off": "Désactivée",
+  "pen.pressure.soft": "Main légère",
+  "pen.pressure.normal": "Normale",
+  "pen.pressure.firm": "Main lourde",
 };

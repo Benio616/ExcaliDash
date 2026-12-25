@@ -1,0 +1,190 @@
+/* Windows that ExcaliDash draws on the board: notes and local services. */
+.excalidash-window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  color: #1e1e1e;
+  font-family: var(--excalidash-body-font);
+}
+
+.excalidash-window iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+.excalidash-window-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid #cbd5e1;
+  background: #f1f5f9;
+}
+
+.excalidash-window-title {
+  flex: 1;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.excalidash-window-header button,
+.excalidash-window-header a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: inherit;
+}
+
+.excalidash-window-header button:hover,
+.excalidash-window-header a:hover {
+  background: #e2e8f0;
+}
+
+.excalidash-window-message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* More specific than Excalidraw's own rules for text fields. */
+.excalidraw .excalidash-window input.excalidash-note-title,
+.excalidraw .excalidash-window textarea.excalidash-note-text {
+  width: 100%;
+  border: 0;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+}
+
+.excalidraw .excalidash-window input.excalidash-note-title {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.excalidraw .excalidash-window textarea.excalidash-note-text {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  resize: none;
+}
+
+.excalidash-note-title::placeholder,
+.excalidash-note-text::placeholder {
+  color: rgb(0 0 0 / 45%);
+}
+
+/* The link of a note only marks it as a note, so do not offer to open it.
+   Keep the address in sync with NOTE_LINK in windowModel.ts. */
+.excalidraw-hyperlinkContainer:has(a[href^="https://note.excalidash.invalid"]) {
+  display: none;
+}
+
+/* Page controls under a PDF window. */
+.excalidash-pdf-toolbars {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.excalidash-pdf-toolbar {
+  @apply absolute flex h-10 -translate-x-1/2 items-center gap-1 rounded-xl border-2 border-slate-800 bg-white px-1 text-sm font-semibold text-slate-900 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-100;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.excalidash-pdf-toolbar button {
+  @apply flex h-8 w-8 items-center justify-center rounded-lg hover:bg-indigo-50 disabled:pointer-events-none disabled:opacity-30 dark:hover:bg-neutral-800;
+}
+
+.excalidash-pdf-toolbar input {
+  @apply h-7 w-10 rounded-md border border-slate-300 bg-transparent text-center dark:border-neutral-600;
+}
+
+/* "Add window" button and its menu. */
+.excalidash-windows-menu {
+  position: relative;
+}
+
+.excalidash-windows-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--lg-button-size);
+  padding: 0 0.75rem;
+  border: 1px solid var(--default-border-color);
+  border-radius: var(--border-radius-lg);
+  background-color: var(--island-bg-color);
+  color: var(--text-primary-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.excalidash-windows-trigger:hover {
+  background-color: var(--button-hover-bg);
+}
+
+.excalidash-windows-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  min-width: 220px;
+}
+
+.excalidraw--mobile .excalidash-windows-menu {
+  display: none;
+}
+
+.excalidash-pen-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.excalidash-pen-setting span {
+  flex-shrink: 0;
+}
+
+.excalidash-pen-setting select {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 1px solid var(--color-surface-mid);
+  border-radius: 4px;
+  background: var(--color-surface-low);
+  color: var(--color-on-surface);
+}

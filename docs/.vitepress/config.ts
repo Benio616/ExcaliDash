@@ -466,6 +466,10 @@ export default defineConfig({
           { text: "Configuration", link: "/guide/configuration" },
           { text: "Collaboration & sharing", link: "/guide/collaboration" },
           { text: "Slides & presenting", link: "/guide/slides" },
+          {
+            text: "PDFs, notes & local services",
+            link: "/guide/board-windows",
+          },
           { text: "Storage & backups", link: "/guide/storage-backups" },
         ],
       },

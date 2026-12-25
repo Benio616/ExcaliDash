@@ -20,6 +20,17 @@ const EXCALIDRAW_DIST_DIR = path.join(
 // src relative to EXCALIDRAW_DIST_DIR  →  dest name inside the target root
 const ASSET_COPIES = [{ src: path.join("prod", "fonts"), dest: "fonts" }];
 
+// Fonts, character maps and image decoders that PDF.js loads on demand.
+const PDFJS_DIR = path.join(frontendRoot, "node_modules", "pdfjs-dist");
+const PDFJS_COPIES = ["cmaps", "standard_fonts", "wasm", "iccs"].map(
+  (name) => ({ src: name, dest: path.join("pdfjs", name) }),
+);
+
+const SOURCES = [
+  { dir: EXCALIDRAW_DIST_DIR, copies: ASSET_COPIES },
+  { dir: PDFJS_DIR, copies: PDFJS_COPIES },
+];
+
 const copyDir = async (src, dest) => {
   await fs.rm(dest, { recursive: true, force: true });
   await fs.mkdir(path.dirname(dest), { recursive: true });
@@ -41,8 +52,10 @@ const main = async () => {
     const targetRoot = path.join(frontendRoot, targetName);
     await fs.mkdir(targetRoot, { recursive: true });
 
-    for (const { src: srcRel, dest: destName } of ASSET_COPIES) {
-      const src = path.join(EXCALIDRAW_DIST_DIR, srcRel);
+    for (const { dir, src: srcRel, dest: destName } of SOURCES.flatMap(
+      ({ dir, copies }) => copies.map((copy) => ({ dir, ...copy })),
+    )) {
+      const src = path.join(dir, srcRel);
       const dest = path.join(targetRoot, destName);
 
       try {

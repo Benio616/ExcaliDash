@@ -826,4 +826,43 @@ export const de: LocaleMessages = {
     "Datei aus Zip konnte nicht importiert werden",
   "upload.errors.unsupportedFileType": "Nicht unterstützter Dateityp",
   "upload.errors.unexpected": "Upload fehlgeschlagen.",
+  "windows.add": "Fenster hinzufügen",
+  "windows.add.pdf": "PDF-Dokument",
+  "windows.add.note": "Textnotiz",
+  "windows.add.service": "Lokaler Dienst",
+  "windows.note.title": "Titel",
+  "windows.note.text": "Notiztext",
+  "windows.note.placeholder": "Hier schreiben…",
+  "windows.service.address": "Adresse in deinem Netzwerk",
+  "windows.service.name": "Name (optional)",
+  "windows.service.add": "Hinzufügen",
+  "windows.service.notLocal":
+    "Hier funktionieren nur Adressen in deinem Heimnetzwerk, zum Beispiel 192.168.1.10:8123 oder http://nas.local.",
+  "windows.service.reload": "Neu laden",
+  "windows.service.openTab": "In neuem Tab öffnen",
+  "windows.service.openTabHint":
+    "In neuem Tab öffnen. Nutze das, wenn das Fenster leer bleibt: Manche Dienste lassen sich nicht in einer anderen Seite anzeigen.",
+  "windows.service.self":
+    "ExcaliDash kann nicht in sich selbst geöffnet werden.",
+  "windows.service.mixedContent":
+    "Der Browser blockiert diesen HTTP-Dienst, weil ExcaliDash über HTTPS geöffnet ist. Öffne ExcaliDash über HTTP oder öffne den Dienst mit der Schaltfläche oben in einem neuen Tab.",
+  "windows.service.askConnect":
+    "Dieses Board möchte {host} in deinem Netzwerk öffnen.",
+  "windows.service.connect": "Verbinden",
+  "windows.pdf.previous": "Vorherige Seite",
+  "windows.pdf.next": "Nächste Seite",
+  "windows.pdf.page": "Seite",
+  "windows.pdf.remove": "PDF entfernen",
+  "windows.pdf.opening": "{name} wird geöffnet…",
+  "windows.pdf.progress": "{name}: Seite {done} von {total}",
+  "windows.pdf.password":
+    "{name} ist passwortgeschützt. Entferne das Passwort und füge die Datei erneut hinzu.",
+  "windows.pdf.tooManyPages":
+    "{name} hat zu viele Seiten. Das Limit ist {count}.",
+  "windows.pdf.failed": "{name} konnte nicht geöffnet werden.",
+  "pen.pressure": "Stiftdruck",
+  "pen.pressure.off": "Aus",
+  "pen.pressure.soft": "Leichte Hand",
+  "pen.pressure.normal": "Normal",
+  "pen.pressure.firm": "Schwere Hand",
 };

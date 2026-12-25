@@ -764,6 +764,44 @@ export const en = {
   "import.errors.zipEntryFailed": "Couldn't import file from zip",
   "upload.errors.unsupportedFileType": "Unsupported file type",
   "upload.errors.unexpected": "Upload failed.",
+  "windows.add": "Add window",
+  "windows.add.pdf": "PDF document",
+  "windows.add.note": "Text note",
+  "windows.add.service": "Local service",
+  "windows.note.title": "Title",
+  "windows.note.text": "Note text",
+  "windows.note.placeholder": "Write here…",
+  "windows.service.address": "Address on your network",
+  "windows.service.name": "Name (optional)",
+  "windows.service.add": "Add",
+  "windows.service.notLocal":
+    "Only addresses on your home network work here, for example 192.168.1.10:8123 or http://nas.local.",
+  "windows.service.reload": "Reload",
+  "windows.service.openTab": "Open in a new tab",
+  "windows.service.openTabHint":
+    "Open in a new tab. Use this if the window stays empty: some services do not allow being shown inside another page.",
+  "windows.service.self": "ExcaliDash cannot be opened inside itself.",
+  "windows.service.mixedContent":
+    "The browser blocks this HTTP service because ExcaliDash is open over HTTPS. Open ExcaliDash over HTTP, or use the button above to open the service in a new tab.",
+  "windows.service.askConnect":
+    "This board wants to open {host} from your network.",
+  "windows.service.connect": "Connect",
+  "windows.pdf.previous": "Previous page",
+  "windows.pdf.next": "Next page",
+  "windows.pdf.page": "Page",
+  "windows.pdf.remove": "Remove PDF",
+  "windows.pdf.opening": "Opening {name}…",
+  "windows.pdf.progress": "{name}: page {done} of {total}",
+  "windows.pdf.password":
+    "{name} is protected by a password. Remove the password and add the file again.",
+  "windows.pdf.tooManyPages":
+    "{name} has too many pages. The limit is {count}.",
+  "windows.pdf.failed": "Could not open {name}.",
+  "pen.pressure": "Pen pressure",
+  "pen.pressure.off": "Off",
+  "pen.pressure.soft": "Light hand",
+  "pen.pressure.normal": "Normal",
+  "pen.pressure.firm": "Heavy hand",
 } as const;
 
 export type TranslationKey = keyof typeof en;

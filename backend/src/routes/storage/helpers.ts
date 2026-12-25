@@ -18,6 +18,18 @@ export type S3ObjectRecord = {
 
 export const VALID_STORAGE_FILE_ID = /^[\w-]{1,200}$/;
 
+/**
+ * A PDF window shows one page image at a time. The images of its other pages
+ * are listed only on the frame, so they count as referenced too.
+ */
+const pdfPageFileIds = (element: any): string[] => {
+  const pages = element?.customData?.pdf?.pages;
+  if (element?.type !== "frame" || !Array.isArray(pages)) return [];
+  return pages
+    .map((page: any) => page?.fileId)
+    .filter((id: unknown): id is string => typeof id === "string" && id !== "");
+};
+
 export const collectReferencedFileIds = (
   elements: any[],
   includeDeleted: boolean,
@@ -28,6 +40,7 @@ export const collectReferencedFileIds = (
     if (el.type === "image" && typeof el.fileId === "string" && el.fileId) {
       ids.add(el.fileId);
     }
+    for (const id of pdfPageFileIds(el)) ids.add(id);
   }
   return ids;
 };

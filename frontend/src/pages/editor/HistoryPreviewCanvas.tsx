@@ -4,6 +4,7 @@ import { Excalidraw } from "@excalidraw/excalidraw";
 import type { DrawingSnapshotFull } from "../../api";
 import { getHistoryPreviewAppState } from "./historyPreview";
 import { validateEmbeddableUrl } from "./shared";
+import { renderReadOnlyWindow } from "./windows/renderWindow";
 import { useLocale } from "../../context/useLocale";
 import {
   isStoredSvg,
@@ -52,6 +53,7 @@ export const HistoryPreviewCanvas = ({
         viewModeEnabled
         zenModeEnabled
         validateEmbeddable={validateEmbeddableUrl}
+        renderEmbeddable={renderReadOnlyWindow}
       />
     </div>
   );

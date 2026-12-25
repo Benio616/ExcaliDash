@@ -26,6 +26,16 @@ import { useLocale } from "../../context/useLocale";
 import type { Peer } from "./useEditorCollaboration";
 import { SlidesSidebar, SlidesTrigger } from "./slides/SlidesPanel";
 import { PresentMenuItem, SlidesPresenter } from "./slides/Presenter";
+import type { UploadedFileRefs } from "./shared";
+import { PdfToolbars } from "./windows/PdfToolbars";
+import { getNoteData } from "./windows/windowModel";
+import { useBoardWindows } from "./windows/useBoardWindows";
+import {
+  PenSensitivitySelector,
+  ServiceDialog,
+  WindowsMenuItems,
+  WindowsTrigger,
+} from "./windows/WindowsMenu";
 
 type EditorViewProps = {
   id?: string;
@@ -72,6 +82,8 @@ type EditorViewProps = {
   onSetExcalidrawAPI: (api: any) => void;
   /** Excalidraw API once the editor is ready, for the Slides panel. */
   slidesAPI: any;
+  /** Stored image references, filled in by the PDF import. */
+  uploadedRefs: React.MutableRefObject<UploadedFileRefs>;
   onSetLangCode: (langCode: string) => void;
   gridStep: number;
   onSetGridStep: (gridStep: number) => void;
@@ -139,6 +151,11 @@ const CollaboratorAvatar = ({
   );
 };
 
+/** A note's link only marks it as a note; there is no page behind it. */
+const ignoreNoteLink = (element: unknown, event: Event) => {
+  if (getNoteData(element)) event.preventDefault();
+};
+
 export const EditorView: React.FC<EditorViewProps> = ({
   id,
   accessLevel,
@@ -179,6 +196,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
   onRenameSubmit,
   onSetExcalidrawAPI,
   slidesAPI,
+  uploadedRefs,
   onSetLangCode,
   gridStep,
   onSetGridStep,
@@ -193,6 +211,13 @@ export const EditorView: React.FC<EditorViewProps> = ({
   onClearBoardDefaultStyle,
 }) => {
   const { t } = useLocale();
+  const canAddWindows = canEdit && !isHistoryOpen;
+  const windows = useBoardWindows({
+    api: slidesAPI,
+    canEdit: canAddWindows,
+    drawingId: id,
+    uploadedRefs,
+  });
   return (
     <div
       className="h-screen flex flex-col bg-white dark:bg-neutral-950 overflow-hidden"
@@ -383,6 +408,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
             event.stopPropagation();
             return;
           }
+          if (windows.handlePdfDrop(event)) return;
           onCanvasDropCapture(event);
         }}
         style={{
@@ -419,7 +445,14 @@ export const EditorView: React.FC<EditorViewProps> = ({
             UIOptions={UIOptions}
             validateEmbeddable={validateEmbeddableUrl}
             viewModeEnabled={!canEdit || isHistoryOpen}
-            renderTopRightUI={() => <SlidesTrigger />}
+            renderEmbeddable={windows.renderEmbeddable}
+            onLinkOpen={ignoreNoteLink}
+            renderTopRightUI={() => (
+              <>
+                {canAddWindows ? <WindowsTrigger {...windows.actions} /> : null}
+                <SlidesTrigger />
+              </>
+            )}
           >
             <SlidesSidebar
               api={slidesAPI}
@@ -434,6 +467,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                   : t("editor.darkMode")}
               </MainMenu.Item>
               <PresentMenuItem />
+              {canAddWindows ? <WindowsMenuItems {...windows.actions} /> : null}
               <MainMenu.DefaultItems.SaveAsImage />
               <MainMenu.DefaultItems.ClearCanvas />
               <MainMenu.DefaultItems.ChangeCanvasBackground />
@@ -459,6 +493,9 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 />
               </MainMenu.ItemCustom>
               <MainMenu.ItemCustom>
+                <PenSensitivitySelector />
+              </MainMenu.ItemCustom>
+              <MainMenu.ItemCustom>
                 <LanguageSelector
                   langCode={langCode}
                   onChange={onSetLangCode}
@@ -475,6 +512,13 @@ export const EditorView: React.FC<EditorViewProps> = ({
             </span>
           </div>
         )}
+        <PdfToolbars api={slidesAPI} canEdit={canAddWindows} key={id} />
+        {windows.isServiceDialogOpen ? (
+          <ServiceDialog
+            onClose={windows.closeServiceDialog}
+            onAdd={windows.addService}
+          />
+        ) : null}
         {historyPreview ? (
           <HistoryPreviewCanvas
             snapshot={historyPreview}

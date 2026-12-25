@@ -786,4 +786,43 @@ export const ja: LocaleMessages = {
   "import.errors.zipEntryFailed": "zip 内の項目をインポートできませんでした",
   "upload.errors.unsupportedFileType": "対応していないファイル形式です",
   "upload.errors.unexpected": "アップロード失敗。",
+  "windows.add": "ウィンドウを追加",
+  "windows.add.pdf": "PDF ドキュメント",
+  "windows.add.note": "テキストメモ",
+  "windows.add.service": "ローカルサービス",
+  "windows.note.title": "タイトル",
+  "windows.note.text": "メモの本文",
+  "windows.note.placeholder": "ここに入力…",
+  "windows.service.address": "ネットワーク内のアドレス",
+  "windows.service.name": "名前（任意）",
+  "windows.service.add": "追加",
+  "windows.service.notLocal":
+    "ここで使えるのはホームネットワーク内のアドレスだけです。例: 192.168.1.10:8123、http://nas.local",
+  "windows.service.reload": "再読み込み",
+  "windows.service.openTab": "新しいタブで開く",
+  "windows.service.openTabHint":
+    "新しいタブで開きます。ウィンドウが空のままの場合に使ってください。他のページ内での表示を許可しないサービスもあります。",
+  "windows.service.self":
+    "ExcaliDash の中で ExcaliDash を開くことはできません。",
+  "windows.service.mixedContent":
+    "ExcaliDash を HTTPS で開いているため、ブラウザーがこの HTTP サービスをブロックします。ExcaliDash を HTTP で開くか、上のボタンでサービスを新しいタブで開いてください。",
+  "windows.service.askConnect":
+    "このボードはネットワーク内の {host} を開こうとしています。",
+  "windows.service.connect": "接続",
+  "windows.pdf.previous": "前のページ",
+  "windows.pdf.next": "次のページ",
+  "windows.pdf.page": "ページ",
+  "windows.pdf.remove": "PDF を削除",
+  "windows.pdf.opening": "{name} を開いています…",
+  "windows.pdf.progress": "{name}: {total} ページ中 {done} ページ",
+  "windows.pdf.password":
+    "{name} はパスワードで保護されています。パスワードを解除してから追加し直してください。",
+  "windows.pdf.tooManyPages":
+    "{name} はページ数が多すぎます。上限は {count} ページです。",
+  "windows.pdf.failed": "{name} を開けませんでした。",
+  "pen.pressure": "ペンの筆圧",
+  "pen.pressure.off": "オフ",
+  "pen.pressure.soft": "軽い筆圧",
+  "pen.pressure.normal": "標準",
+  "pen.pressure.firm": "強い筆圧",
 };
